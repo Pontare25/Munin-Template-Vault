@@ -49,6 +49,7 @@ function dateMatch(nd, s, e) {
 
 function plainText(text) {
   return (text || "")
+    .replace(/%%[\s\S]*?%%/g, "") // hidden routing links stay out of copied text
     .replace(/!\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, t, a) => a ?? t)
     .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,  (_, t, a) => a ?? t)
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
