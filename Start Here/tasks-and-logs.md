@@ -210,6 +210,20 @@ Name the entities an item touches with wikilinks. A log that names `[[Project - 
 
 So a log written in a meeting note reaches the project through the meeting's `up`, without you having to link the project on every line. The task reference lines in that meeting travel the same way, so the project's log trail shows which tasks came out of the meeting.
 
+### Hidden links
+
+A link inside an Obsidian comment (two percent signs on each side) is invisible when you read the note but still routes the log. Use it when the link is only there to send the log to a note the sentence does not talk about:
+
+```markdown
+- [p] Found a faster way to file meeting notes %%[[Project - Website]]%%
+```
+
+- **Hide routing-only links.** An entity the sentence names, such as a person or a project you discuss, stays a visible link.
+- **Project and Area links may be hidden to cut clutter**, your call per line.
+- **Put hidden links at the end of the line,** all in one comment: `%%[[A]] [[B]]%%`.
+
+The log still shows on the linked note's log rollups and in its Advanced log, and **Copy results** leaves comments out of the copied text.
+
 Task notes follow their own properties instead: a task reaches a project or Area through its `up:` and a person through its `assignees:`, wherever it was captured.
 
 ## Querying
