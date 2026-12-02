@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.7.0](https://github.com/Pontare25/Munin-Template-Vault/compare/v3.6.0...v3.7.0) (2026-12-02)
+
+
+### Features
+
+* **advanced-log:** hidden routing links in %% comments, stripped on copy ([#255](https://github.com/Pontare25/Munin-Template-Vault/issues/255)) ([bb4dbdf](https://github.com/Pontare25/Munin-Template-Vault/commit/bb4dbdf348e4e7215f539894f611f4fc6a55c934))
+
 ## [3.6.0](https://github.com/Pontare25/Munin-Template-Vault/compare/v3.5.1...v3.6.0) (2026-11-25)
 
 
