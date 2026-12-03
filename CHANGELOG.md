@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.9.0](https://github.com/Pontare25/Munin-Template-Vault/compare/v3.8.0...v3.9.0) (2026-12-03)
+
+
+### Features
+
+* **advanced-log:** hide link-only parent lines by default ([#259](https://github.com/Pontare25/Munin-Template-Vault/issues/259)) ([aa1fa76](https://github.com/Pontare25/Munin-Template-Vault/commit/aa1fa764e3d09c35db9c01e942226904c7f1e1e3))
+
 ## [3.8.0](https://github.com/Pontare25/Munin-Template-Vault/compare/v3.7.0...v3.8.0) (2026-12-03)
 
 
