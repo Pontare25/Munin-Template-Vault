@@ -16,6 +16,7 @@ const saved   = (() => { try { return JSON.parse(localStorage.getItem(SK) || "{}
 
 let searchLimited = saved.searchLimited ?? true;
 let sortOrder     = saved.sortOrder     ?? "desc";
+let hideWrappers  = saved.hideWrappers  ?? true;
 const statusState = Object.fromEntries(STATUSES.map(s => [s, saved.statusState?.[s] ?? !DEFAULT_OFF.has(s)]));
 
 // days: [{ day: "YYYY-MM-DD" or "", notes: [{ label, type, rows }] }], notes in time order
@@ -23,7 +24,7 @@ let days = [], lastGroups = [];
 
 // ── SAVE ────────────────────────────────────────────────────────────────────
 function save() {
-  try { localStorage.setItem(SK, JSON.stringify({ searchLimited, sortOrder, statusState, open: details.open,
+  try { localStorage.setItem(SK, JSON.stringify({ searchLimited, sortOrder, hideWrappers, statusState, open: details.open,
     searchText: searchIn.value, startDate: startIn.value, endDate: endIn.value })); } catch {}
 }
 
@@ -78,6 +79,15 @@ const isTaskRef = task => task.status === "t" && ((task.tags ?? []).includes("#t
 const isSubLog = c => c.task && STATUSES.includes(c.status) && (c.status !== "t" || isTaskRef(c));
 const logTree  = task => [task, ...(task.children ?? []).filter(isSubLog).flatMap(logTree)];
 
+// Link-only parent: "- [b] [[This note|alias]]" with nothing else on the line. With
+// "Hide link-only parents" on, its children are shown in its place, one level up.
+function isWrapper(task) {
+  const text  = (task.text || "").replace(/%%[\s\S]*?%%/g, "");
+  const links = [...text.matchAll(/\[\[([^\]|#]+)[^\]]*\]\]/g)];
+  return links.length > 0 && !text.replace(/\[\[[^\]]*\]\]/g, "").trim() && links.every(m =>
+    app.metadataCache.getFirstLinkpathDest(m[1], task.path)?.path === dv.current().file.path);
+}
+
 // Results minus those nested under another result of the same note; the parent's
 // bullets already include them (same as the rendered list).
 function topLevel(tasks) {
@@ -114,13 +124,20 @@ function buildCache() {
   for (const page of pages) {
     const nd     = toISO(page.Date ?? page.date ?? page.date_start) ?? toISO(page.file.day) ?? "";
     const pageUp = dv.func.contains(page.up ?? page.Projects ?? page.projects, curLink);
-    const rows   = [];
+    const rows   = [], seen = new Set();
+    // extra: statuses inherited from a hidden link-only parent, so the marker toggles hide what they hid before
+    const add = (task, extra = []) => {
+      if (seen.has(task.line)) return;  // a promoted child that is also a match on its own
+      seen.add(task.line);
+      const tree = logTree(task);
+      rows.push({ task, statuses: [...extra, ...tree.map(t => t.status)], lo: tree.map(t => t.text ?? "").join("\n").toLowerCase() });
+    };
 
     for (const task of page.file?.tasks ?? []) {
       if (!pageUp && !dv.func.contains(task.outlinks, curLink)) continue;
       if (task.status === "t" && !isTaskRef(task)) continue;  // a [t] line without a task link is not a log
-      const tree = logTree(task);
-      rows.push({ task, statuses: tree.map(t => t.status), lo: tree.map(t => t.text ?? "").join("\n").toLowerCase() });
+      if (hideWrappers && isWrapper(task)) (task.children ?? []).forEach(c => add(c, [task.status]));
+      else add(task);
     }
     if (!rows.length) continue;
     // The day is already the header, so drop the filename's leading date.
@@ -189,6 +206,7 @@ function render() {
   const hasDate = !!(s0 || e0);
   highlight(startWrap, hasDate); highlight(endWrap, hasDate);
   highlight(scopeLabel, !scopeCheckbox.checked);
+  highlight(wrapLabel, !wrapCheckbox.checked);
   highlight(searchIn, !!searchIn.value.trim());
 
   if (!count) {
@@ -251,11 +269,19 @@ panel.style.cssText = "border:1px solid var(--background-modifier-border);border
 const topRow = panel.createDiv();
 topRow.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75em;margin-bottom:.5em";
 
-const scopeLabel = topRow.createEl("label");
-scopeLabel.style.cssText = "display:flex;align-items:center;gap:.4em;cursor:pointer;padding:.1em .35em;border-radius:.45em;transition:all 120ms ease";
-const scopeCheckbox = scopeLabel.createEl("input", { attr: { type: "checkbox" } });
-scopeCheckbox.checked = searchLimited;
-scopeLabel.appendText("Limited folder search");
+const toggleBox = topRow.createDiv();
+toggleBox.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:.5em";
+function mkToggle(text, on) {
+  const label = toggleBox.createEl("label");
+  label.style.cssText = "display:flex;align-items:center;gap:.4em;cursor:pointer;padding:.1em .35em;border-radius:.45em;transition:all 120ms ease";
+  const cb = label.createEl("input", { attr: { type: "checkbox" } });
+  cb.checked = on;
+  label.appendText(text);
+  return [label, cb];
+}
+const [scopeLabel, scopeCheckbox] = mkToggle("Limited folder search", searchLimited);
+const [wrapLabel, wrapCheckbox]   = mkToggle("Hide link-only parents", hideWrappers);
+wrapLabel.title = "A log line that only links this note is hidden; its sub-logs show one level up";
 
 const resetBtn = topRow.createEl("button", { text: "Reset filters" });
 resetBtn.style.cssText = "padding:.2em .6em;cursor:pointer";
@@ -344,6 +370,7 @@ const results = wrap.createDiv();
 
 // ── EVENTS ──────────────────────────────────────────────────────────────────
 scopeCheckbox.addEventListener("change", () => { searchLimited = scopeCheckbox.checked; buildCache(); save(); render(); });
+wrapCheckbox.addEventListener("change",  () => { hideWrappers = wrapCheckbox.checked; buildCache(); save(); render(); });
 sortBtn.addEventListener("click", () => {
   sortOrder = sortOrder === "desc" ? "asc" : "desc";
   sortBtn.textContent = "Sort: Date " + (sortOrder === "desc" ? "↓" : "↑");
@@ -353,6 +380,7 @@ startIn.addEventListener("change", () => { save(); render(); });
 endIn.addEventListener("change",   () => { save(); render(); });
 resetBtn.addEventListener("click", () => {
   searchLimited = true; scopeCheckbox.checked = true;
+  hideWrappers = true; wrapCheckbox.checked = true;
   sortOrder = "desc"; sortBtn.textContent = "Sort: Date ↓";
   startIn.value = ""; endIn.value = ""; searchIn.value = "";
   STATUSES.forEach(s => { statusState[s] = !DEFAULT_OFF.has(s); statusEls[s].cb.checked = statusState[s]; setStatusVisual(s); });
