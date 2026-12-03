@@ -1,4 +1,4 @@
-Template version: 3.8.0 <!-- x-release-please-version -->
+Template version: 3.9.0 <!-- x-release-please-version -->
 
 # State
 
