@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.8.0](https://github.com/Pontare25/Munin-Template-Vault/compare/v3.7.0...v3.8.0) (2026-12-03)
+
+
+### Features
+
+* **advanced-log:** add [?] Question status toggle ([#257](https://github.com/Pontare25/Munin-Template-Vault/issues/257)) ([84b492b](https://github.com/Pontare25/Munin-Template-Vault/commit/84b492b44f6de7afa7965c49337d368da30724c1))
+
 ## [3.7.0](https://github.com/Pontare25/Munin-Template-Vault/compare/v3.6.0...v3.7.0) (2026-12-02)
 
 
