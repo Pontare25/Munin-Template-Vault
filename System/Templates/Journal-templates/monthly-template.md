@@ -59,7 +59,7 @@ Work this at the monthly review, see [[monthly-review]].
 > TASK
 > FROM "Calendar"
 > WHERE file.day >= date("<% moment(tp.file.title, "YYYY-MM").startOf("month").format("YYYY-MM-DD") %>") AND file.day <= date("<% moment(tp.file.title, "YYYY-MM").endOf("month").format("YYYY-MM-DD") %>")
-> WHERE contains(list("b", "i", "p", "c", "*"), status) OR status = "t"
+> WHERE contains(list("b", "i", "p", "c", "*", "?", "\""), status) OR status = "t"
 > GROUP BY dateformat(file.day, "'W'WW") AS "Week"
 > SORT file.day ASC
 > ```

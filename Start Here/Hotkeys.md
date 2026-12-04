@@ -16,9 +16,9 @@ Statuses, dates, boards and archiving: [[tasks-and-logs]].
 
 ## Logs
 
-- **`Ctrl+Alt+L`**: insert a `- [b]` log bullet. Press again on the same line to cycle the marker: `[b] → [i] → [p] → [c] → [*]`. (macOS: `Cmd+Option+L`.)
+- **`Ctrl+Alt+L`**: insert a `- [b]` log bullet. Press again on the same line to cycle the marker: `[b] → [i] → [p] → [c] → [*] → [?] → ["]`. (macOS: `Cmd+Option+L`.)
 
-Marker meanings: `[b]` log / event · `[i]` fact · `[p]` positive · `[c]` negative · `[*]` highlight. Full system in [[tasks-and-logs]].
+Marker meanings: `[b]` log / event · `[i]` fact · `[p]` positive · `[c]` negative · `[*]` highlight · `[?]` question · `["]` quote. Full system in [[tasks-and-logs]].
 
 ## Capture
 

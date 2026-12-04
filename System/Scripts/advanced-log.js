@@ -2,10 +2,10 @@
 // Folders scanned when the "Limited folder search" toggle is on. In this vault
 // every log-bearing note (daily, meeting, weekly, work-session) lives under Calendar/.
 const LIMITED_FOLDERS = ["Calendar/"];
-// Log markers (the "Logs" family from the tasks-and-logs guide), "?" (question), plus "t": task reference
+// Log markers (the "Logs" family from the tasks-and-logs guide), "?" (question), '"' (quote), plus "t": task reference
 // lines ("- [t] [[task - ...]]") written by New task (Ctrl+Alt+T). Only "t" lines that link a task note
 // (or carry the older #task tag) count.
-const STATUSES        = ["b", "i", "p", "c", "*", "?", "t"];
+const STATUSES        = ["b", "i", "p", "c", "*", "?", "\"", "t"];
 const SK              = "advanced-log-search:" + dv.current().file.path;
 // Statuses hidden until toggled on (task reference lines are not logs by default).
 const DEFAULT_OFF     = new Set(["t"]);
@@ -306,7 +306,7 @@ mkBtn(statusRow, "None", () => {
   save(); render();
 });
 
-const STATUS_NAMES = { b: "Log", i: "Information", p: "Positive", c: "Negative", "*": "Highlight", "?": "Question", t: "Task reference" };
+const STATUS_NAMES = { b: "Log", i: "Information", p: "Positive", c: "Negative", "*": "Highlight", "?": "Question", "\"": "Quote", t: "Task reference" };
 for (const s of STATUSES) {
   const label = statusRow.createEl("label", { attr: { title: STATUS_NAMES[s] + " [" + s + "]" } });
   label.style.cssText = "display:inline-flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;width:2.1em;height:2.1em;padding:.2em;border-radius:.45em;border:1px solid var(--background-modifier-border);transition:all 120ms ease";
