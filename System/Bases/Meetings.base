@@ -34,7 +34,7 @@ views:
       note.type: 110
       file.name: 220
       note.summary: 560
-    rowHeight: medium
+    rowHeight: tall
   - type: table
     name: Project meetings
     filters:
@@ -125,7 +125,7 @@ views:
       file.name: 173
       note.summary: 458
       note.up: 250
-    rowHeight: medium
+    rowHeight: tall
   - type: table
     name: People meetings detailed
     filters:

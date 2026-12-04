@@ -19,7 +19,6 @@ details:
 actions:
 ---
 # <% newTitle %>
-**Attendees:** `VIEW[{people}][link]`
 %%
 ```dataviewjs
 // Copy meeting minutes: the title, the one-line summary, then one list per field
@@ -66,9 +65,16 @@ button.onclick = async () => {
 ```
 %%
 ## Meeting summary
+**Attendees:** `VIEW[{people}][link]`
 
 ```dataview
 TABLE WITHOUT ID summary AS "Summary", details AS "Details", actions AS "Actions"
+WHERE file.path = this.file.path
+```
+
+**Logs and tasks**
+```dataview
+TASK
 WHERE file.path = this.file.path
 ```
 
@@ -79,9 +85,10 @@ WHERE file.path = this.file.path
 
 <% tp.file.cursor() %>
 
+%%
 ## Minutes
 
-Fill these as the meeting closes. They feed the summary table above, the copy button and the detailed meeting views.
+Fill these as the meeting closes. They feed the summary table above, the copy button and the detailed meeting views. This section sits inside a comment: you see it while editing, but reading view and exports leave it out.
 
 **Summary:**
 `INPUT[textArea:summary]`
@@ -105,3 +112,4 @@ TABLE WITHOUT ID people AS "Attendee", people.summary AS "Description"
 WHERE file.path = this.file.path
 FLATTEN people
 ```
+%%
