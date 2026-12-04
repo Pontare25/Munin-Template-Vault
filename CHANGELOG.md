@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.10.0](https://github.com/Pontare25/Munin-Template-Vault/compare/v3.9.0...v3.10.0) (2026-12-04)
+
+
+### Features
+
+* meeting logs view, quote marker, daily separators ([#261](https://github.com/Pontare25/Munin-Template-Vault/issues/261)) ([48815d0](https://github.com/Pontare25/Munin-Template-Vault/commit/48815d0214933d3ca3681b41a0af54f8361450f5))
+
 ## [3.9.0](https://github.com/Pontare25/Munin-Template-Vault/compare/v3.8.0...v3.9.0) (2026-12-03)
 
 
