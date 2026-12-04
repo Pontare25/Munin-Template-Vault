@@ -2,9 +2,9 @@
 // Insert or cycle the current line's log bullet marker.
 // - empty line       -> "- [b] "
 // - plain text line  -> "- [b] " prepended
-// - existing checkbox-> cycle the marker: b -> i -> p -> c -> b
+// - existing checkbox-> cycle the marker: b -> i -> p -> c -> * -> ? -> " -> b
 //   (any non-log marker, e.g. " " or "x", enters the cycle at "b")
-const cycle = ["b", "i", "p", "c", "*"];
+const cycle = ["b", "i", "p", "c", "*", "?", "\""];
 const editor = app.workspace.activeEditor?.editor;
 if (editor) {
   const cur = editor.getCursor();

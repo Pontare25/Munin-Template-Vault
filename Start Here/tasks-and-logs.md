@@ -162,7 +162,7 @@ Board tips: hide the **Done** and **Dropped** columns from the board's own colum
 
 Logs record what happened or what is true, not what to do. They live mostly in daily and meeting notes.
 
-**`Ctrl+Alt+L`** inserts a `- [b]` log bullet; press it again on the same line to cycle the marker `[b] → [i] → [p] → [c] → [*]`. Change a marker that way (or by editing the character), not by clicking the box. The five markers split into two groups:
+**`Ctrl+Alt+L`** inserts a `- [b]` log bullet; press it again on the same line to cycle the marker `[b] → [i] → [p] → [c] → [*] → [?] → ["]`. Change a marker that way (or by editing the character), not by clicking the box. The markers split into two groups:
 
 **Record**, the factual layer:
 
@@ -170,6 +170,7 @@ Logs record what happened or what is true, not what to do. They live mostly in d
 |---|---|---|
 | `[i]` | information / state (a standing fact, present tense) | the knowledge graph: what is true |
 | `[b]` | log / event (something that happened, past tense) | the timeline: what happened |
+| `["]` | quote (someone's own words, verbatim) | the timeline: who said what |
 
 ```markdown
 - [i] [[Application A]] uses a REST API
@@ -185,6 +186,7 @@ Logs record what happened or what is true, not what to do. They live mostly in d
 | `[p]` | positive |
 | `[c]` | negative |
 | `[*]` | highlight |
+| `[?]` | question (an open point to follow up) |
 
 Logs are never "done" and never show on a task view: they are information, not work.
 
@@ -236,13 +238,13 @@ Two engines, split by what they query:
 
   ```dataview
   TASK
-  WHERE contains(list("b", "i", "p", "c", "*"), status) OR status = "t"
+  WHERE contains(list("b", "i", "p", "c", "*", "?", "\""), status) OR status = "t"
   WHERE contains(outlinks, [[]]) or contains(up, [[]])
   GROUP BY file.name as Source
   SORT Source DESC
   ```
 
-  The first `WHERE` keeps the five log markers plus task reference lines (`t` lines); other checked lines are left out. `contains(outlinks, [[]])` catches lines that link this note; `contains(up, [[]])` catches lines in notes parented to it. Logs are grouped by source note, and because daily and meeting notes are named with a date prefix, that grouping sorts chronologically for free.
+  The first `WHERE` keeps the log markers (including `[?]` questions and `["]` quotes) plus task reference lines (`t` lines); other checked lines are left out. `contains(outlinks, [[]])` catches lines that link this note; `contains(up, [[]])` catches lines in notes parented to it. Logs are grouped by source note, and because daily and meeting notes are named with a date prefix, that grouping sorts chronologically for free.
 
   Dataview treats every marker other than a space as *checked*, but only `x` as *completed*. When you write your own query, filter on an explicit list of markers, as above, rather than on "completed".
 
@@ -250,7 +252,7 @@ Two engines, split by what they query:
 
 Project and person notes show their logs in a collapsible **Advanced log** browser (a `dataviewjs` widget) for when you need to filter or export. It is collapsed by default; click *Advanced log* to open it. The open/closed state is remembered per note. It shows the same lines that reach the host note (link-scoped by outlink or `up`) and adds live controls on top:
 
-- **Marker toggles**: show or hide each log marker (`[b]` `[i]` `[p]` `[c]` `[*]`), a `?` toggle for question lines (`- [?]`), plus a `t` toggle for task reference lines. The `t` toggle is off by default; turn it on to see the tasks captured about this note in the timeline.
+- **Marker toggles**: show or hide each log marker (`[b]` `[i]` `[p]` `[c]` `[*]`), a `?` toggle for question lines (`- [?]`), a `"` toggle for quote lines (`- ["]`), plus a `t` toggle for task reference lines. The `t` toggle is off by default; turn it on to see the tasks captured about this note in the timeline.
 - **Text search**: matches the whole line, including any `#log/` tag, so typing `decision` pulls up every `#log/decision` item. It also matches the line's nested sub-logs (children with a log marker), so a parent line that links the project is found by its sub-log's text; plain detail bullets (no marker) are not searched. The marker toggles work the same way: with only `[i]` on, a `[b]` parent that holds an `[i]` sub-log still shows.
 - **Hide link-only parents** (on by default): a log line that is only a link to the host note, such as `- [b] [[Project A]]` with its real logs nested under it, is hidden and its sub-logs show one level up. They still answer to the parent's marker toggle. Turn the switch off to see the parent lines.
 - **Grouped by day**: one heading per date (the note's `date`, else `date_start`, else the date in its filename), with the daily note, work sessions and meetings of that day beneath it in time order. A note is shown by its `title:` if it has one, else by its filename without the leading date.
