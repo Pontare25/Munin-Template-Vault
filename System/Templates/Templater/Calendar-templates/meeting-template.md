@@ -3,6 +3,15 @@ const dt = await tp.system.prompt("Meeting datetime (YYYY-MM-DD HH:mm)", tp.date
 const m = moment(dt, "YYYY-MM-DD HH:mm");
 const folder = `Calendar/Meetings/${m.format("GGGG")}/w${m.format("WW")}`;
 const newTitle = `${m.format("YYYY-MM-DD")} ${tp.file.title}`;
+// Part of a meeting series? Asked only when the vault has series notes.
+// A series meeting's up: is the series; the series' up: is the project or Area.
+const series = app.vault.getMarkdownFiles()
+  .filter(f => app.metadataCache.getFileCache(f)?.frontmatter?.type === "meeting-series")
+  .map(f => f.basename).sort((a, b) => a.localeCompare(b));
+const pick = series.length ? await tp.system.suggester(
+  ["(not part of a series)"].concat(series), [""].concat(series), false,
+  "Part of a meeting series? Pick it, or none."
+) : "";
 await tp.file.move(`${folder}/${newTitle}`);
 -%>
 ---
@@ -10,7 +19,7 @@ type: meeting
 date_created: <% tp.date.now("YYYY-MM-DDTHH:mm") %>
 date_modified:
 date_start: <% m.format("YYYY-MM-DDTHH:mm") %>
-up:
+up:<% pick ? "\n  - \"[[" + pick + "]]\"" : "" %>
 people:
 related:
 tags:

@@ -59,6 +59,17 @@ date_start: 2026-03-02T10:00
 
 The meeting note has **Agenda** and **Notes** sections for during the meeting, and a **Minutes** section for its close: a summary field and two lists, **Details** and **Actions**, that write `summary`, `details` and `actions`. A table at the top shows the three, and the **Copy meeting minutes** button copies title, summary, attendees, details and actions as markdown, ready to paste into an email or chat. Actions are plain follow-up lines, not task notes; capture a real task with `Ctrl+Alt+T`. Any log you write in the meeting reaches the project automatically. A task you capture there (`Ctrl+Alt+T`) is its own note: set its project in the create window, because the meeting's `up` does not pass on to it. See [[tasks-and-logs]] for both mechanisms.
 
+## Group recurring meetings in a series
+
+A meeting that repeats (a weekly sync, a steering group) gets a **meeting series** note. Make one from the **meeting series template**: it asks which project or Area the series belongs to, names the note `MS - <title>` and files it under `Calendar/Meetings/Meeting series/`. Its `up:` is that project or Area.
+
+Once a series exists, the meeting template asks one more question: *Part of a meeting series?* Pick the series and the meeting's `up:` points at the series instead of the project. Pick none for a one-off meeting. Nothing is lost on the project: its meetings table and its Log still show series meetings, because they follow the series up to the project.
+
+- The **series note** lists every meeting in the series with details and actions, and keeps its own Log.
+- The **project and Area notes** get a **Meeting series** table: one group per series under the note, each with its two most recent meetings and their summary, details and actions.
+
+A series only shows in that table once it has a meeting.
+
 ## Log work with sessions
 
 A meeting is a conversation; a **work session** is a block of focused work you do on the project yourself. Same wiring, different purpose. Make one from the **work-session template**: it prompts for a datetime, prefixes the filename with the date, and files under `Calendar/Work Sessions/YYYY/wWW/` alongside the meetings. Point `up:` at the project:
@@ -95,10 +106,11 @@ Two rules explain where every table comes from.
 
 | View | Shows | Embed on |
 |---|---|---|
-| `Meetings.base#Project meetings and work sessions` | meetings and work sessions linking the embedding project | a project note |
+| `Meetings.base#Project meetings and work sessions` | meetings and work sessions linking the embedding project, including meetings in its series | a project note |
 | `Meetings.base#Project meetings` | meetings linking the embedding project | a project note (switch views) |
 | `Meetings.base#Project meetings detailed` | the same meetings with their details and actions | a project note (switch views) |
 | `Meetings.base#Project work sessions detailed` | work sessions linking the embedding project | a project note (switch views) |
+| `Meetings.base#Meeting series` | each meeting series under the embedding note, grouped, with its last two meetings | a project or Area note |
 | `Meetings.base#People meetings` | meetings linking the embedding person | a person note |
 | `Meetings.base#People meetings detailed` | the same meetings with their details and actions | a person note (switch views) |
 

@@ -4,6 +4,10 @@ filters:
     - type == "work-session"
 formulas:
   week: date(date_start).format("[W]WW")
+  series: list(note.up).filter(value.asFile().properties.type == "meeting-series")[0]
+  series_title: if(formula.series, link(file(formula.series), file(formula.series).name.replace(/^MS - /, "")), null)
+  series_up: if(formula.series, list(file(formula.series).properties.up), [])
+  series_rank: if(formula.series, file(formula.series).backlinks.filter(value.asFile().properties.type == "meeting" && list(value.asFile().properties.up).contains(formula.series) && date(value.asFile().properties.date_start) > date(note.date_start)).length, 0)
 properties:
   note.date_start:
     displayName: Start
@@ -13,12 +17,14 @@ properties:
     displayName: Details
   note.actions:
     displayName: Actions
+  formula.series_title:
+    displayName: Series
 views:
   - type: table
     name: Project meetings and work sessions
     filters:
       and:
-        - up.contains(link(this.file))
+        - up.contains(link(this.file)) || formula.series_up.contains(this.file.asLink())
     groupBy:
       property: formula.week
       direction: DESC
@@ -40,7 +46,7 @@ views:
     filters:
       and:
         - type == "meeting"
-        - up.contains(link(this.file))
+        - up.contains(link(this.file)) || formula.series_up.contains(this.file.asLink())
     groupBy:
       property: formula.week
       direction: DESC
@@ -64,7 +70,7 @@ views:
     filters:
       and:
         - type == "meeting"
-        - up.contains(link(this.file))
+        - up.contains(link(this.file)) || formula.series_up.contains(this.file.asLink())
     groupBy:
       property: formula.week
       direction: DESC
@@ -150,3 +156,27 @@ views:
       note.details: 360
       note.actions: 260
     rowHeight: extra
+  - type: table
+    name: Meeting series
+    filters:
+      and:
+        - type == "meeting"
+        - formula.series_up.contains(this.file.asLink())
+        - formula.series_rank < 2
+    groupBy:
+      property: formula.series_title
+      direction: ASC
+    order:
+      - file.name
+      - summary
+      - details
+      - actions
+    sort:
+      - property: date_start
+        direction: DESC
+    columnSize:
+      file.name: 233
+      note.summary: 325
+      note.details: 423
+      note.actions: 290
+    rowHeight: medium

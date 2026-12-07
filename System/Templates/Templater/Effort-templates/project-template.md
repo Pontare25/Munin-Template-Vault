@@ -127,6 +127,10 @@ LIMIT 1
 ## Meetings and work sessions
 ![[Meetings.base#Project meetings and work sessions]]
 
+### Meeting series
+%% Each meeting series under this project with its last two meetings. Make a series note from the meeting series template. %%
+![[Meetings.base#Meeting series]]
+
 ## Related
 ### Sub Projects
 %% Sub-projects and the learning projects that serve this project. %%
