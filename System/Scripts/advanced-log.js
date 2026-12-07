@@ -119,11 +119,17 @@ function buildCache() {
   const byDay = {};
   // Only notes that link this one (inline or in frontmatter) can hold a match.
   let pages = dv.pages("[[" + dv.current().file.path + "]]");
+  // A meeting series under this note passes its meetings' logs up: a series
+  // meeting's up: is the series, not this note.
+  const seriesLinks = pages.where(p => p.type === "meeting-series" && dv.func.contains(p.up, curLink)).map(p => p.file.link).array();
+  for (const s of seriesLinks) pages = pages.concat(dv.pages("[[" + s.path + "]]").where(p => dv.func.contains(p.up, s)));
+  pages = pages.distinct(p => p.file.path);
   if (searchLimited) pages = pages.where(p => LIMITED_FOLDERS.some(f => p.file.path.startsWith(f)));
 
   for (const page of pages) {
     const nd     = toISO(page.Date ?? page.date ?? page.date_start) ?? toISO(page.file.day) ?? "";
-    const pageUp = dv.func.contains(page.up ?? page.Projects ?? page.projects, curLink);
+    const pageUps = page.up ?? page.Projects ?? page.projects;
+    const pageUp = dv.func.contains(pageUps, curLink) || seriesLinks.some(s => dv.func.contains(pageUps, s));
     const rows   = [], seen = new Set();
     // extra: statuses inherited from a hidden link-only parent, so the marker toggles hide what they hid before
     const add = (task, extra = []) => {

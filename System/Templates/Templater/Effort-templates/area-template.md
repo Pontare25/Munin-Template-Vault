@@ -21,3 +21,8 @@ Status: `INPUT[inlineSelect(option(active), option(backlog), option(dropped)):st
 
 %% Tasks anywhere under this Area (hide Done and Dropped in the board): tasks whose up: is the Area, one of its projects or sub-projects, or a sub-Area. %%
 ![[Tasks.base#Area tasks]]
+
+## Meeting series
+
+%% Each meeting series under this Area with its last two meetings. Make a series note from the meeting series template. %%
+![[Meetings.base#Meeting series]]

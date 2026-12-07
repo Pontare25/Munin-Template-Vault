@@ -21,6 +21,7 @@ Read before writing a note. **Links for things, fields for kinds and structure.*
   | `area` | `Efforts/Areas/` | Ongoing responsibility |
   | `daily` to `yearly` | `Calendar/<Period> Notes/` | Journal notes: `daily`, `weekly`, `monthly`, `quarterly`, `yearly` |
   | `meeting` | `Calendar/Meetings/` | Meeting note |
+  | `meeting-series` | `Calendar/Meetings/Meeting series/` | A recurring meeting; its meetings point `up:` at it. Named `MS - <title>` |
   | `work-session` | `Calendar/Work Sessions/` | Focused work block |
   | `task` | `Efforts/TaskNotes/Tasks/` | One task; TaskNotes writes its keys, never a template |
   | `dashboard` | `Dashboards/` | Overview querying other notes |
@@ -47,6 +48,8 @@ Journal notes carry `date`, the first day of their period. Every other date is `
 | `note`, `framework`, `source` | a topic, optional (Notes.base "No up" lists the empty ones); sources also get `topics:` |
 | `person` | their organization, or an Area (required) |
 | `project`, `task` | its project, or its Area |
+| `meeting-series` | its project, or its Area (required) |
+| `meeting` | its meeting series, else its project (optional) |
 | `organization`, `topic`, `moc`, `area` | a broader one, when there is one |
 | everything else | nothing |
 

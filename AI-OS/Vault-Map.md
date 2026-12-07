@@ -42,6 +42,7 @@ Templates live in `System/Templates/` (paths below are relative to it). Pick by 
 | Quarterly note | `Journal-templates/quarterly-template.md` | `Calendar/Quarterly Notes/` |
 | Yearly note | `Journal-templates/yearly-template.md` | `Calendar/Yearly Notes/` |
 | Meeting note | `Templater/Calendar-templates/meeting-template.md` | `Calendar/Meetings/` |
+| Meeting series | `Templater/Calendar-templates/meeting-series-template.md` | `Calendar/Meetings/Meeting series/` |
 | Work session | `Templater/Calendar-templates/work-session-template.md` | `Calendar/Work Sessions/` |
 | Atomic note | `Templater/Atlas-templates/atomic-note-template.md` | `Atlas/Notes/` |
 | Topic page | `Templater/Atlas-templates/topic-template.md` | `Atlas/Topics/` |
