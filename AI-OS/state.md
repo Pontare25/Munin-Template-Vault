@@ -1,4 +1,4 @@
-Template version: 3.10.0 <!-- x-release-please-version -->
+Template version: 3.11.0 <!-- x-release-please-version -->
 
 # State
 

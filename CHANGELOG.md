@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.11.0](https://github.com/Pontare25/Munin-Template-Vault/compare/v3.10.0...v3.11.0) (2026-12-07)
+
+
+### Features
+
+* meeting series notes and series view ([#263](https://github.com/Pontare25/Munin-Template-Vault/issues/263)) ([0af8098](https://github.com/Pontare25/Munin-Template-Vault/commit/0af8098ed647623e8e19b17b38adde5191c4c50c))
+
 ## [3.10.0](https://github.com/Pontare25/Munin-Template-Vault/compare/v3.9.0...v3.10.0) (2026-12-04)
 
 
